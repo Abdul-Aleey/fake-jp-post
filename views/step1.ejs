@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>追跡番号・お知らせ番号入力 | 再配達申し込み | 日本郵便株式会社（テスト）</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="logo-mark">〒</span>
+      <span class="logo-text">日本郵便<span class="test-badge">TEST</span></span>
+    </div>
+  </header>
+
+  <div class="path-box">
+    <span>日本郵便トップ</span> &gt; <span>追跡番号・お知らせ番号入力</span>
+  </div>
+
+  <main class="container">
+    <h1 class="page-title">追跡番号・お知らせ番号入力</h1>
+
+    <p class="step-label">&gt;&gt;STEP1&lt;&lt;</p>
+    <p class="lead">
+      お申込みには、追跡番号等の入力が必要です。<br />
+      ゆうパックご不在等連絡票 または、郵便物等ご不在等連絡票 をご準備ください。
+    </p>
+    <p class="lead">
+      <span class="notice-red">WEBでのお申込みはご自宅宛て(不在連絡票のお届け先)のみとなります(※)。</span><br />
+      不在連絡票に記載の追跡番号(お問い合わせ番号)は下記のとおりです。内容をご確認のうえ次に進んでください。
+    </p>
+    <p class="footnote-inline">※自宅以外や郵便局窓口でのお受取りをご希望の場合は、コールセンターまでお問合せください。</p>
+
+    <section class="card">
+      <h2 class="card-title">追跡番号・お知らせ番号</h2>
+      <p class="tooltip-text">
+        追跡番号(お知らせ番号)とは、不在票の赤枠に記載のある6桁もしくは11〜13桁の番号です。
+      </p>
+
+      <form action="/confirm" method="POST" class="delivery-form">
+        <input type="hidden" name="token" value="<%= token %>" />
+
+        <div class="form-row">
+          <label for="request_number">追跡番号/お知らせ番号</label>
+          <input
+            type="text"
+            id="request_number"
+            name="request_number"
+            class="w90p"
+            value="<%= shipmentId %>"
+            readonly
+          />
+        </div>
+
+        <button type="submit" class="submit-btn">次に進む</button>
+      </form>
+    </section>
+
+    <section class="card contact-card">
+      <h3 class="card-title small">お問合せ</h3>
+      <p><strong>コールセンター</strong></p>
+      <p>
+        電話番号：0570-046-666（架空のテスト番号です）<br />
+        案内時間：【全日】8：00～21：00
+      </p>
+    </section>
+
+    <p class="footnote">
+      ※ このページはテスト用に作成された模擬ページです。実際の日本郵便のサービスとは関係ありません。
+      追跡番号は毎回ランダムに自動生成され、実在のお荷物とは無関係のダミーのお届け先情報が表示されます。
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <%= new Date().getFullYear() %> Redelivery Automation Test Page</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>受付完了 | 日本郵便(テスト)</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="logo-mark">〒</span>
+      <span class="logo-text">日本郵便 再配達受付センター<span class="test-badge">TEST</span></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">受付が完了しました</h1>
+
+    <section class="card complete-card">
+      <p class="complete-icon">✔</p>
+      <p class="complete-message">再配達のお申し込みを受け付けました。</p>
+
+      <dl class="info-list">
+        <dt>配達希望日</dt>
+        <dd><%= date %></dd>
+
+        <dt>配達希望時間帯</dt>
+        <dd><%= timeLabel %></dd>
+
+        <dt>電話番号</dt>
+        <dd><%= phone && phone.length ? phone : "未入力" %></dd>
+      </dl>
+    </section>
+
+    <p class="footnote">
+      ※ このページはテスト用に作成された模擬ページです。実際の日本郵便のサービスとは関係ありません。
+    </p>
+
+    <a class="back-link" href="/">別の内容でもう一度試す</a>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <%= new Date().getFullYear() %> Redelivery Automation Test Page</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,251 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  background: #f2f2f2;
+  color: #222;
+}
+
+.site-header {
+  background: #cc0000;
+  color: #fff;
+}
+
+.header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  font-size: 22px;
+  font-weight: bold;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.logo-text {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.test-badge {
+  margin-left: 10px;
+  background: #fff;
+  color: #cc0000;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+.page-title {
+  font-size: 20px;
+  border-left: 5px solid #cc0000;
+  padding-left: 10px;
+  margin-bottom: 12px;
+}
+
+.lead {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-size: 16px;
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #eee;
+}
+
+.info-list {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  row-gap: 12px;
+  column-gap: 12px;
+  margin: 0;
+}
+
+.info-list dt {
+  font-weight: bold;
+  color: #555;
+  font-size: 13px;
+}
+
+.info-list dd {
+  margin: 0;
+  font-size: 15px;
+}
+
+.delivery-form .form-row {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.delivery-form label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #444;
+}
+
+.optional {
+  font-weight: normal;
+  color: #888;
+  font-size: 12px;
+}
+
+.delivery-form input,
+.delivery-form select {
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  max-width: 320px;
+}
+
+.submit-btn {
+  background: #cc0000;
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  max-width: 320px;
+}
+
+.submit-btn:hover {
+  background: #a30000;
+}
+
+.path-box {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: #666;
+}
+
+.step-label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #cc0000;
+  margin: 0 0 10px;
+}
+
+.notice-red {
+  color: #cc0000;
+  font-weight: bold;
+}
+
+.footnote-inline {
+  font-size: 12px;
+  color: #666;
+  margin-top: -12px;
+  margin-bottom: 24px;
+}
+
+.error-message {
+  background: #fdecea;
+  border: 1px solid #cc0000;
+  color: #cc0000;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.tooltip-text {
+  font-size: 12px;
+  color: #666;
+  border: 1px solid #e2b3b3;
+  background: #fff7f7;
+  padding: 10px 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.w90p {
+  width: 100%;
+}
+
+.delivery-form input[readonly] {
+  background: #f5f5f5;
+  color: #555;
+}
+
+.contact-card {
+  font-size: 13px;
+  color: #444;
+}
+
+.card-title.small {
+  font-size: 14px;
+}
+
+.footnote {
+  font-size: 12px;
+  color: #888;
+  margin-top: 20px;
+}
+
+.complete-card {
+  text-align: center;
+}
+
+.complete-icon {
+  font-size: 40px;
+  color: #2e8b2e;
+  margin: 0 0 10px;
+}
+
+.complete-message {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #cc0000;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.site-footer {
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+  padding: 20px 0;
+}

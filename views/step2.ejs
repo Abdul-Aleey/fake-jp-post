@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>お届け先確認・配達日時指定 | 再配達申し込み | 日本郵便株式会社（テスト）</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="logo-mark">〒</span>
+      <span class="logo-text">日本郵便<span class="test-badge">TEST</span></span>
+    </div>
+  </header>
+
+  <div class="path-box">
+    <span>日本郵便トップ</span> &gt; <span>追跡番号・お知らせ番号入力</span> &gt; <span>お届け先確認・配達日時指定</span>
+  </div>
+
+  <main class="container">
+    <h1 class="page-title">お届け先確認・配達日時指定</h1>
+    <p class="step-label">&gt;&gt;STEP2&lt;&lt;</p>
+
+    <section class="card">
+      <h2 class="card-title">お荷物情報</h2>
+      <dl class="info-list">
+        <dt>お問い合わせ番号</dt>
+        <dd><%= shipmentId %></dd>
+
+        <dt>お届け先お名前</dt>
+        <dd><%= recipientName %> 様</dd>
+
+        <dt>ご住所</dt>
+        <dd><%= recipientAddress %></dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">再配達ご希望日時</h2>
+      <form action="/submit" method="POST" class="delivery-form">
+        <input type="hidden" name="token" value="<%= token %>" />
+        <input type="hidden" name="request_number" value="<%= shipmentId %>" />
+
+        <div class="form-row">
+          <label for="delivery_date">配達希望日</label>
+          <input
+            type="date"
+            id="delivery_date"
+            name="delivery_date"
+            min="<%= minDate %>"
+            max="<%= maxDate %>"
+            value="<%= defaultDate %>"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="delivery_time">配達希望時間帯</label>
+          <select id="delivery_time" name="delivery_time" required>
+            <% timeSlots.forEach(function(slot) { %>
+              <option value="<%= slot.key %>"><%= slot.label %></option>
+            <% }); %>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="phone_number">電話番号 <span class="optional">(任意)</span></label>
+          <input
+            type="tel"
+            id="phone_number"
+            name="phone_number"
+            placeholder="090-1234-5678"
+            pattern="^[0-9\-]{0,15}$"
+          />
+        </div>
+
+        <button type="submit" class="submit-btn">この内容で申し込む</button>
+      </form>
+    </section>
+
+    <p class="footnote">
+      ※ このページはテスト用に作成された模擬ページです。実際の日本郵便のサービスとは関係ありません。
+    </p>
+
+    <a class="back-link" href="/">はじめからやり直す</a>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <%= new Date().getFullYear() %> Redelivery Automation Test Page</p>
+  </footer>
+</body>
+</html>
